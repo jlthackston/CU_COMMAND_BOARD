@@ -1,0 +1,9 @@
+{
+  "name": "Apparatus Command Board",
+  "short_name": "Command Board",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101820",
+  "theme_color": "#F56600",
+  "icons": []
+}

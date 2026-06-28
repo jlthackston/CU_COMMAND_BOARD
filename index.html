@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F56600">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Apparatus Command Board</title>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <section>
+          <p class="eyebrow">Clemson Operations</p>
+          <h1>Apparatus Command Board</h1>
+          <div class="event-line">
+            <span id="eventName">Active Event</span>
+            <span id="connectionState" class="pill">Connecting</span>
+            <span id="operatorBadge" class="pill">Operator Required</span>
+          </div>
+        </section>
+        <nav class="toolbar" aria-label="Board tools">
+          <button id="editModeBtn" class="tool-button" type="button" title="Toggle view-only mode">Edit</button>
+          <button id="presentBtn" class="tool-button" type="button" title="Presentation mode">Present</button>
+          <button id="unitBtn" class="tool-button" type="button" title="Add or edit apparatus">Units</button>
+          <button id="logBtn" class="tool-button" type="button" title="Movement log">Log</button>
+          <button id="exportCsvBtn" class="tool-button" type="button" title="Export CSV">CSV</button>
+          <button id="exportPdfBtn" class="tool-button" type="button" title="Export PDF">PDF</button>
+          <button id="eventBtn" class="tool-button accent" type="button" title="Event setup">Event</button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="board" class="board" aria-label="Apparatus status board"></section>
+      </main>
+    </div>
+
+    <aside id="drawer" class="drawer" aria-hidden="true">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <h2 id="drawerTitle">Panel</h2>
+          <button id="drawerClose" class="icon-button" type="button" title="Close">X</button>
+        </div>
+        <div id="drawerBody"></div>
+      </div>
+    </aside>
+
+    <dialog id="operatorDialog">
+      <form method="dialog" class="dialog-card" id="operatorForm">
+        <h2>Operator Name</h2>
+        <p>Enter your name once for this session so movements are logged correctly.</p>
+        <input id="operatorInput" autocomplete="name" required placeholder="Name">
+        <button class="primary" value="ok">Continue</button>
+      </form>
+    </dialog>
+
+    <dialog id="moveDialog">
+      <form method="dialog" class="dialog-card" id="moveForm">
+        <h2 id="moveTitle">Move Unit</h2>
+        <p id="moveSubtitle"></p>
+        <label>Destination / location
+          <input id="moveDestination" list="destinationList" placeholder="Optional unless transporting or at location">
+        </label>
+        <datalist id="destinationList"></datalist>
+        <label>Note / details
+          <textarea id="moveNote" rows="4" placeholder="Optional movement details"></textarea>
+        </label>
+        <menu class="dialog-actions">
+          <button value="cancel" type="button" id="cancelMove">Cancel</button>
+          <button class="primary" value="confirm">Confirm Move</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
